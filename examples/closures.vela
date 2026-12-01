@@ -1,0 +1,5 @@
+# a closure captures its environment: add10 keeps n = 10 alive after the call
+let adder = fn(n) => fn(x) => x + n in
+let add10 = adder(10) in
+let add1 = adder(1) in
+print([add10(32), add1(32)])

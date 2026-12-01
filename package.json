@@ -1,0 +1,14 @@
+{
+  "name": "vela",
+  "version": "1.0.0",
+  "description": "A small functional language with Hindley-Milner type inference and a bytecode VM",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "serve": "python3 -m http.server 8080",
+    "repl": "node bin/vela.js"
+  },
+  "keywords": ["interpreter", "compiler", "type-inference", "hindley-milner", "bytecode", "vm"],
+  "license": "MIT",
+  "author": "Omer Almasharraf"
+}

@@ -1,0 +1,8 @@
+# map and filter written from scratch, then composed
+let map = fn(f, xs) =>
+  if len(xs) == 0 then [] else cons(f(head(xs)), map(f, tail(xs))) in
+let keep = fn(p, xs) =>
+  if len(xs) == 0 then [] else
+    if p(head(xs)) then cons(head(xs), keep(p, tail(xs))) else keep(p, tail(xs)) in
+let xs = range(1, 11) in
+print(map(fn(x) => x * x, keep(fn(x) => x % 2 == 0, xs)))

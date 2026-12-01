@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vela · a small language with real type inference</title>
+<link rel="stylesheet" href="src/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>vela</h1>
+      <p>a small functional language: lexer, parser, Hindley-Milner type checker, bytecode compiler and VM, in about 900 lines</p>
+    </div>
+    <div class="actions">
+      <select id="examples" aria-label="examples"></select>
+      <button id="run" class="primary" type="button">Run</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pane">
+      <h2>source</h2>
+      <textarea id="editor" spellcheck="false" autocomplete="off"></textarea>
+      <p id="status" class="status idle">ready</p>
+    </section>
+
+    <section class="pane">
+      <h2>output</h2>
+      <pre id="output" class="output"></pre>
+      <h2>bytecode</h2>
+      <pre id="bytecode" class="bytecode"></pre>
+    </section>
+  </main>
+
+  <footer>
+    <p>Types are inferred before anything runs. <code>let id = fn(x) => x in id(1) + len(id([true]))</code> type-checks because let bindings are generalised, while <code>1 + "a"</code> fails and points at the column. Try the "type error" example.</p>
+  </footer>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
